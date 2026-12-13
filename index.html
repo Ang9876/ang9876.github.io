@@ -1,13 +1,260 @@
----
-layout: default
-title: {{ site.name }}
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhendong Ang</title>
+  <meta name="description" content="PhD student at NUS · FOCS Lab · Dynamic analysis and verification of concurrent and distributed systems.">
+  <link rel="icon" type="image/png" href="files/favicon.png">
+  <link rel="apple-touch-icon" href="files/apple-touch-icon.png">
 
-<div id="home">
-  <h1>Blog Posts</h1>
-  <ul class="posts">
-    {% for post in site.posts %}
-      <li><span>{{ post.date | date_to_string }}</span> &raquo; <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></li>
-    {% endfor %}
-  </ul>
-</div>
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Zhendong Ang">
+  <meta property="og:description" content="PhD student at NUS · FOCS Lab · Dynamic analysis and verification of concurrent and distributed systems.">
+  <meta property="og:url" content="https://ang9876.github.io/">
+  <meta property="og:image" content="https://ang9876.github.io/files/photo.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5XWC0SHP7G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5XWC0SHP7G');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&text=%E6%98%82%E9%9C%87%E4%B8%9C&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #111;
+      --muted: #666;
+      --accent: rgb(from #dc679c calc(g * 0.85) calc(b * 0.85) calc(r * 0.85));
+      --rule: #eaeaea;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 72px 24px 64px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: -16px;
+      object-fit: cover;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .name { position: relative; cursor: default; }
+    .name::after {
+      content: attr(data-zh);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translate(-50%, 4px);
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: #fff;
+      color: #111;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .name:hover::after { opacity: 1; transform: translate(-50%, 0); }
+    .role { margin: 6px 0 2px; font-size: 1.05rem; color: var(--text); }
+    .role a { color: inherit; }
+    .email { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .email a { color: var(--muted); }
+    .links {
+      display: flex;
+      gap: 14px;
+      margin-top: 14px;
+      padding: 0;
+      list-style: none;
+    }
+    .links a {
+      display: inline-flex;
+      color: #444;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+    .links a:hover { color: var(--accent); transform: translateY(-1px); text-decoration: none; }
+    .links svg { width: 24px; height: 24px; fill: currentColor; }
+
+    /* Sections */
+    section {
+      margin-top: 56px;
+      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+      font-size: 17px;
+    }
+    section h2, section .venue { font-family: "Inter", system-ui, sans-serif; }
+    h2 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    p { margin: 0 0 12px; }
+    .topics { margin: 16px 0 0; padding-left: 20px; }
+    .topics li { margin-bottom: 10px; }
+    .topics li::marker { color: var(--muted); }
+
+    /* Publications */
+    .pubs { list-style: none; margin: 0; padding: 0; }
+    .pubs li { margin-bottom: 22px; }
+    .venue {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 11%, #fff);
+      border-radius: 4px;
+      padding: 1px 7px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+    .title { font-weight: 600; }
+    a.title { color: var(--text); }
+    a.title:hover { color: var(--accent); }
+    .ext { font-size: 0.9rem; white-space: nowrap; }
+    .authors { color: var(--muted); font-size: 0.95rem; }
+    .authors .me { color: var(--text); font-weight: 500; }
+    .award { color: #b26a00; font-size: 0.9rem; font-weight: 500; }
+
+    footer {
+      margin-top: 64px;
+      color: #aaa;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 560px) {
+      main { padding: 48px 16px 48px; }
+      header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .photo { width: 110px; height: 110px; margin-top: 0; }
+      h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <img class="photo" src="files/photo.jpg" alt="Zhendong Ang" width="140" height="140">
+    <div>
+      <h1><span class="name" data-zh="昂震东">Zhendong Ang</span></h1>
+      <p class="role">PhD Student · <a href="https://www.nus.edu.sg">National University of Singapore</a></p>
+      <p class="email">zhendong.ang [at] u.nus.edu</p>
+      <ul class="links">
+        <li><a href="https://scholar.google.com/citations?user=mIOIeiUAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar">
+          <svg viewBox="0 0 24 24"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+        </a></li>
+        <li><a href="https://dblp.org/pid/359/3919" title="DBLP" aria-label="DBLP">
+          <svg viewBox="0 0 24 24"><path d="M3.075.002c-.096.013-.154.092-.094.31L4.97 7.73 3.1 8.6s-.56.26-.4.85l2.45 9.159s.16.59.72.33l6.169-2.869 1.3-.61s.52-.24.42-.79l-.01-.06-1.13-4.22-.658-2.45-.672-2.49v-.04s-.16-.59-.84-1L3.5.141s-.265-.16-.425-.139zM18.324 5.03a.724.724 0 0 0-.193.06l-5.602 2.6.862 3.2 1.09 4.08.01.06c.05.47-.411.79-.411.79l-1.88.87.5 1.89.04.1c.07.17.28.6.81.91l6.95 4.269s.68.41.52-.17l-1.981-7.4 1.861-.86s.56-.26.4-.85L18.85 5.42s-.116-.452-.526-.39z"/></svg>
+        </a></li>
+        <li><a href="https://www.linkedin.com/in/zhendong-ang-b383251a2/" title="LinkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a></li>
+        <li><a href="files/CV.pdf" title="CV" aria-label="CV">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
+        </a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    <h2>Research</h2>
+    <p>
+      I am a PhD student in the <a href="https://www.comp.nus.edu.sg">School of Computing</a> at the
+      <a href="https://www.nus.edu.sg">National University of Singapore</a> and a member of the
+      <a href="https://focs-lab.comp.nus.edu.sg/">FOCS Lab</a>, advised by
+      Prof. <a href="https://www.comp.nus.edu.sg/~umathur/">Umang Mathur</a>.
+      I work on dynamic analysis and verification for
+      concurrent and distributed systems.
+    </p>
+    <p>
+      A central theme of my work is <a href="https://doi.org/10.1142/2563">commutativity</a>. I use it to build
+      <em>predictive analysis algorithms</em> that expose bugs in reorderings of a single observed run,
+      and <em>scenario-based proofs</em> that
+      verify distributed protocols by reasoning about their sequentialized executions.
+    </p>
+  </section>
+
+  <section>
+    <h2>Publications</h2>
+    <ul class="pubs">
+      <li>
+        <span class="venue">POPL 2027</span>
+        <span class="title">Validating Concurrent Correctness Witnesses with Ghosts by Thread-Modular Abstract Interpretation</span> <a class="ext" href="https://arxiv.org/abs/2611.23792">(extended version)</a><br>
+        <span class="authors">Michael Schwarz, <span class="me">Zhendong Ang</span>, Umang Mathur</span>
+      </li>
+      <li>
+        <span class="venue">LMPL 2025</span>
+        <span class="title">Ranking Formal Specifications using LLMs</span><br>
+        <span class="authors">Mike He, <span class="me">Zhendong Ang</span>, Ankush Desai, Aarti Gupta</span>
+      </li>
+      <li>
+        <span class="venue">CAV 2024</span>
+        <a class="title" href="https://doi.org/10.1007/978-3-031-65630-9_9">Predictive Monitoring with Strong Trace Prefixes</a> <a class="ext" href="https://arxiv.org/abs/2405.10499">(extended version)</a><br>
+        <span class="authors"><span class="me">Zhendong Ang</span>, Umang Mathur</span>
+      </li>
+      <li>
+        <span class="venue">CPP 2024</span>
+        <a class="title" href="https://dl.acm.org/doi/10.1145/3636501.3636944">Rooting for Efficiency: Mechanised Reasoning about Array-Based Trees in Separation Logic</a><br>
+        <span class="authors">Qiyuan Zhao, George Pîrlea, <span class="me">Zhendong Ang</span>, Umang Mathur, Ilya Sergey</span><br>
+        <span class="award">🏆 Distinguished Paper Award</span>
+      </li>
+      <li>
+        <span class="venue">POPL 2024</span>
+        <a class="title" href="https://dl.acm.org/doi/10.1145/3632915">Predictive Monitoring against Pattern Regular Languages</a> <a class="ext" href="https://arxiv.org/abs/2310.14611">(extended version)</a><br>
+        <span class="authors"><span class="me">Zhendong Ang</span>, Umang Mathur</span>
+      </li>
+    </ul>
+  </section>
+
+  <footer>© <span id="year">2026</span> Zhendong Ang</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+</main>
+</body>
+</html>
